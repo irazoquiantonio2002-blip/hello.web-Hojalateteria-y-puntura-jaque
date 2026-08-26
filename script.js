@@ -146,13 +146,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const nombre = form.nombre.value.trim();
       const telefono = form.telefono.value.trim();
-      const tipo = form.tipo.value;
+      const tipoChecks = Array.from(form.querySelectorAll('input[name="tipo"]:checked')).map(cb => cb.value);
       const mensaje = form.mensaje.value.trim();
+      const fsError = document.getElementById('fsError');
+
+      if (!tipoChecks.length) {
+        if (fsError) fsError.hidden = false;
+        document.getElementById('fsChecks')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (fsError) fsError.hidden = true;
 
       let text = `Hola, quiero solicitar una cotización.%0A%0A`;
       text += `*Nombre:* ${encodeURIComponent(nombre)}%0A`;
       text += `*Teléfono:* ${encodeURIComponent(telefono)}%0A`;
-      text += `*Servicio:* ${encodeURIComponent(tipo)}%0A`;
+      text += `*Servicio(s):* ${encodeURIComponent(tipoChecks.join(', '))}%0A`;
       if (mensaje) text += `*Detalle:* ${encodeURIComponent(mensaje)}%0A`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener');
