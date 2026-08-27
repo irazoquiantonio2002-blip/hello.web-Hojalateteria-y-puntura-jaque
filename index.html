@@ -487,29 +487,49 @@
     </div>
     <div class="cert-grid">
       <div class="cert-card rev d1">
-        <div class="cert-photo">
+        <button type="button" class="cert-photo" data-lightbox="nuevas/certificado.png" data-caption="Seminario de Valuación No. 2 — CESVI México, 06 al 08 de agosto de 2024" aria-label="Ampliar certificado: Seminario de Valuación No. 2">
           <img src="nuevas/certificado.png" alt="Reconocimiento CESVI México a Darwin Briones Antonio: Seminario de Valuación No. 2" loading="lazy">
-        </div>
+          <span class="cert-zoom" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+          </span>
+        </button>
         <h3>Seminario de Valuación No. 2</h3>
         <p>CESVI México · 06 al 08 de agosto de 2024</p>
       </div>
       <div class="cert-card rev d2">
-        <div class="cert-photo">
+        <button type="button" class="cert-photo" data-lightbox="nuevas/certificado2.png" data-caption="Metodología 5'S — CESVI México, 26 al 27 de junio de 2024" aria-label="Ampliar certificado: Metodología 5'S">
           <img src="nuevas/certificado2.png" alt="Reconocimiento CESVI México a Darwin Briones Antonio: Metodología 5'S" loading="lazy">
-        </div>
+          <span class="cert-zoom" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+          </span>
+        </button>
         <h3>Metodología 5'S</h3>
         <p>CESVI México · 26 al 27 de junio de 2024</p>
       </div>
       <div class="cert-card rev d3">
-        <div class="cert-photo">
+        <button type="button" class="cert-photo" data-lightbox="nuevas/certificado3.png" data-caption="Transmisiones Automáticas 2 — CESVI México, 14 al 15 de septiembre de 2023" aria-label="Ampliar certificado: Transmisiones Automáticas 2">
           <img src="nuevas/certificado3.png" alt="Reconocimiento CESVI México a Darwin Briones Antonio: Transmisiones Automáticas 2" loading="lazy">
-        </div>
+          <span class="cert-zoom" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+          </span>
+        </button>
         <h3>Transmisiones Automáticas 2</h3>
         <p>CESVI México · 14 al 15 de septiembre de 2023</p>
       </div>
     </div>
   </div>
 </section>
+
+<!-- LIGHTBOX CERTIFICADOS -->
+<div id="certLightbox" class="cert-lightbox" hidden>
+  <button type="button" class="cert-lightbox-close" id="certLightboxClose" aria-label="Cerrar imagen ampliada">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <figure class="cert-lightbox-fig">
+    <img id="certLightboxImg" src="" alt="">
+    <figcaption id="certLightboxCaption"></figcaption>
+  </figure>
+</div>
 
 <!-- CÓMO FUNCIONA -->
 <section id="numbers">

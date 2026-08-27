@@ -136,6 +136,42 @@ document.addEventListener('DOMContentLoaded', () => {
   setupParticles('pcanvasWhy', { count: 40, color: '108,43,217' });
   setupParticles('pcanvasGaleria', { count: 40, color: '47,178,224' });
 
+  /* ---------- Lightbox de certificados ---------- */
+  const certLightbox = document.getElementById('certLightbox');
+  const certLightboxImg = document.getElementById('certLightboxImg');
+  const certLightboxCaption = document.getElementById('certLightboxCaption');
+  const certLightboxClose = document.getElementById('certLightboxClose');
+  let certLastFocus = null;
+
+  const openCertLightbox = (src, caption) => {
+    if (!certLightbox) return;
+    certLastFocus = document.activeElement;
+    certLightboxImg.src = src;
+    certLightboxImg.alt = caption || '';
+    certLightboxCaption.textContent = caption || '';
+    certLightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    certLightboxClose.focus();
+  };
+  const closeCertLightbox = () => {
+    if (!certLightbox) return;
+    certLightbox.hidden = true;
+    certLightboxImg.src = '';
+    document.body.style.overflow = '';
+    if (certLastFocus) certLastFocus.focus();
+  };
+
+  document.querySelectorAll('[data-lightbox]').forEach(btn => {
+    btn.addEventListener('click', () => openCertLightbox(btn.getAttribute('data-lightbox'), btn.getAttribute('data-caption')));
+  });
+  certLightboxClose && certLightboxClose.addEventListener('click', closeCertLightbox);
+  certLightbox && certLightbox.addEventListener('click', (e) => {
+    if (e.target === certLightbox) closeCertLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && certLightbox && !certLightbox.hidden) closeCertLightbox();
+  });
+
   /* ---------- Formulario a WhatsApp ---------- */
   const WHATSAPP_NUMBER = '529511190541';
   const form = document.getElementById('cForm');
